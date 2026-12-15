@@ -1,5 +1,13 @@
 # Kalender Tugas Terintegrasi — PRD Only + UX Skill
 
+**Link website:** https://kalender-tugas-terintegrasi-ux-skil.vercel.app/
+
+> Website live di Vercel sejak 15 Desember 2026 dalam mode demo: tanpa login,
+> data contoh tampil dan perubahan tidak disimpan (reset setelah reload).
+> Pengiriman notifikasi pengingat H-3/H-1 secara nyata belum aktif.
+
+**Perbandingan PRD only vs PRD+UX Skill:** [`PERBANDINGAN-PRD-VS-PRD-UX-SKILL.md`](PERBANDINGAN-PRD-VS-PRD-UX-SKILL.md)
+
 > Aplikasi mandiri untuk mahasiswa mengelola tugas akademik, tenggat, progres, dan pengingat. Repositori ini adalah paket progres PRD Only + UX Skill; repositori PRD-only sebelumnya tetap terpisah.
 
 **Status:** implementasi awal · **Aplikasi:** [`apps/web`](apps/web) · **Perubahan:** [`CHANGELOG.md`](CHANGELOG.md)
