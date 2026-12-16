@@ -1,55 +1,110 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Prototype Akhir WS14 — Pendaftaran Pelayanan FKTP Mobile JKN</title>
-<style>
-body{font-family:system-ui,Arial,sans-serif;background:#eef3f8;margin:0;display:flex;justify-content:center;padding:24px}
-.phone{width:390px;max-width:100%;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.18)}
+<title>Prototype Akhir WS14 — Pendaftaran Pelayanan FKTP Mobile JKN</title><style>
+*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;background:#eef3f8;margin:0;display:flex;justify-content:center;padding:20px}
+.phone{width:400px;max-width:100%;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.18)}
 header{background:#00529b;color:#fff;padding:18px 20px}header b{font-size:22px}header span{display:block;color:#c8e1ff;margin-top:4px}
-main{padding:18px;min-height:560px}.screen{display:none}.screen.active{display:block}
-h2{color:#003c78;margin:4px 0 14px}.steps{display:flex;gap:10px;margin:12px 0}.steps i{width:34px;height:34px;border-radius:50%;background:#aaa;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}.steps i.on{background:#009646}
-.card{border:2px solid #009646;border-radius:12px;overflow:hidden;margin:12px 0;background:#dcf2e4}.card h3{background:#009646;color:#fff;margin:0;padding:9px 12px;font-size:16px}.card p{margin:8px 12px;color:#333}
-.badge{float:right;background:#009646;color:#fff;border-radius:8px;padding:4px 10px;font-weight:700}.badge.red{background:#c82828}
-label{font-weight:700;color:#666;font-size:13px}select,input,textarea{width:100%;box-sizing:border-box;padding:13px;border:2px solid #009646;border-radius:10px;margin:6px 0 14px;font-size:16px}
-button{width:100%;padding:15px;border:0;border-radius:12px;background:#009646;color:#fff;font-size:17px;font-weight:700;cursor:pointer;margin-top:10px}
-button.blue{background:#00529b}button.ghost{background:#fff;color:#00529b;border:2px solid #00529b}button:disabled{background:#bbb;cursor:not-allowed}
-nav{display:flex;justify-content:space-around;border-top:1px solid #ddd;padding:12px;color:#666}nav b{color:#00529b}
-.queue{font-size:64px;font-weight:800;color:#009646;text-align:center;margin:18px}.note{color:#666;font-size:14px}
+main{padding:18px;min-height:600px}.screen{display:none}.screen.active{display:block}h2{color:#003c78;margin:4px 0 12px}
+.steps{display:flex;gap:9px;margin:12px 0}.steps i{width:34px;height:34px;border-radius:50%;background:#aaa;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}.steps i.on{background:#009646}
+.card{border:2px solid #009646;border-radius:12px;overflow:hidden;margin:12px 0;background:#dcf2e4;text-align:left;width:100%;padding:0;color:#222;font-size:16px}
+.card h3{background:#009646;color:#fff;margin:0;padding:9px 12px;font-size:16px}.card p{margin:8px 12px}
+button.card{cursor:pointer}button.card:hover{outline:3px solid #7fd6a8}button.card.selected{outline:4px solid #00529b;background:#cfe8ff}
+button.card:disabled{opacity:.55;cursor:not-allowed;outline:none}
+.badge{float:right;background:#009646;color:#fff;border-radius:8px;padding:4px 10px;font-weight:700}.badge.red{background:#c82828}.badge.orange{background:#e07b00}
+label{font-weight:700;color:#555;font-size:13px}select,textarea{width:100%;padding:13px;border:2px solid #009646;border-radius:10px;margin:6px 0 14px;font-size:16px}
+.btn{width:100%;padding:15px;border:0;border-radius:12px;background:#009646;color:#fff;font-size:17px;font-weight:700;cursor:pointer;margin-top:10px}
+.btn.blue{background:#00529b}.btn.ghost{background:#fff;color:#00529b;border:2px solid #00529b}.btn:disabled{background:#bbb;cursor:not-allowed}
+nav{display:flex;justify-content:space-around;border-top:1px solid #ddd;padding:6px}nav button{background:none;border:0;font-size:15px;color:#666;cursor:pointer;padding:10px}nav button.on{color:#00529b;font-weight:800}
+.queue{font-size:68px;font-weight:800;color:#009646;text-align:center;margin:16px}.note{color:#666;font-size:14px}.warn{color:#c82828;font-weight:700}
+.guide{background:#fff4d6;border:2px solid #e0a800;border-radius:12px;padding:12px;margin:12px 0}
+.check{display:flex;gap:10px;align-items:center;font-size:15px;color:#222;margin:14px 0}.check input{width:22px;height:22px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:12px 18px;border-radius:10px;display:none;max-width:90%}
+.err{color:#c82828;font-size:14px;min-height:20px}
 </style></head><body><div class="phone">
 <header><b>Mobile JKN</b><span>Pendaftaran Pelayanan — Faskes Tingkat Pertama</span></header><main>
-<section class="screen active" id="s1"><h2>Beranda Antrian</h2><p><b>Hi, WIJI FIKO TEREN</b><br><span style="color:#009646">Semua Keluarga Anda Terlindungi (Aktif)</span></p>
+
+<section class="screen active" id="s1"><h2>Beranda Antrian</h2>
+<p><b>Hi, WIJI FIKO TEREN</b><br><span style="color:#009646">Semua Keluarga Anda Terlindungi (Aktif)</span></p>
 <div class="card"><h3>KLINIK PRATAMA UMM</h3><p>Jl. Raya Tlogomas No. 246<br>Telepon 0341-464318</p></div>
-<div class="card"><h3>KUOTA HARI INI</h3><p>Poli Umum tersisa 12 · Poli Gigi tersisa 3 · Poli KIA penuh</p></div>
-<p class="note"><b>Panduan singkat:</b> pilih poli yang kuotanya masih tersedia, lalu pilih jadwal dokter. Kuota Poli Gigi tersisa 3, segera daftar sebelum habis.</p>
-<button class="blue" onclick="go(2)">Ambil Antrean</button></section>
+<div class="card"><h3>KUOTA HARI INI</h3><p id="kuotaHome"></p></div>
+<div class="guide"><b>Panduan singkat</b><br>Pilih poli yang kuotanya tersedia, lalu pilih jadwal dokter.</div><p class="warn" id="warnKuota"></p>
+<button class="btn blue" onclick="go(2)">Ambil Antrean</button>
+<button class="btn ghost" onclick="go(7)">Lihat Antrean Saya</button></section>
 
 <section class="screen" id="s2"><h2>Langkah 1: Peserta dan FKTP</h2><div class="steps"><i class="on">1</i><i>2</i><i>3</i><i>4</i><i>5</i></div>
-<label>Peserta</label><select><option>WIJI FIKO TEREN</option><option>Anggota keluarga</option></select>
-<div class="card"><h3>KLINIK PRATAMA UMM</h3><p>FKTP terdaftar · Jl. Raya Tlogomas No. 246<br>Telepon 0341-464318</p></div>
-<button onclick="go(3)">Lanjut Pilih Poli</button><button class="ghost" onclick="go(1)">Kembali</button></section>
+<label>Peserta</label><select id="peserta" onchange="state.peserta=this.value"><option>WIJI FIKO TEREN</option><option>SRI WAHYUNI (Ibu)</option><option>DAFFA FARHAN (Anak)</option></select>
+<div class="card"><h3>KLINIK PRATAMA UMM</h3><p>FKTP terdaftar<br>Jl. Raya Tlogomas No. 246 · 0341-464318</p></div>
+<button class="btn" onclick="go(3)">Lanjut Pilih Poli</button><button class="btn ghost" onclick="go(1)">Kembali</button></section>
 
 <section class="screen" id="s3"><h2>Langkah 2: Pilih Poli</h2><div class="steps"><i class="on">1</i><i class="on">2</i><i>3</i><i>4</i><i>5</i></div>
-<p class="note">Sisa kuota ditampilkan sebelum formulir keluhan.</p>
-<div class="card"><h3>POLI UMUM <span class="badge">12</span></h3><p>dr. H. Cucu · 08.00–15.00</p></div>
-<div class="card"><h3>POLI GIGI <span class="badge">3</span></h3><p>drg. Sari · 09.00–13.00</p></div>
-<div class="card"><h3>POLI KIA <span class="badge red">PENUH</span></h3><p>Bidan Rina · kuota habis</p></div>
-<button onclick="go(4)">Lanjut Pilih Jadwal</button><button class="ghost" onclick="go(2)">Kembali</button></section>
+<p class="note">Klik kartu poli. Sisa kuota tampil sebelum formulir keluhan. Poli penuh tidak bisa dipilih.</p>
+<div id="poliList"></div><p class="err" id="errPoli"></p>
+<button class="btn" id="btnPoli" disabled onclick="go(4)">Lanjut Pilih Jadwal</button><button class="btn ghost" onclick="go(2)">Kembali</button></section>
 
 <section class="screen" id="s4"><h2>Langkah 3: Tanggal dan Jadwal</h2><div class="steps"><i class="on">1</i><i class="on">2</i><i class="on">3</i><i>4</i><i>5</i></div>
-<label>Tanggal Daftar</label><select id="tgl"><option>Hari ini</option><option>Besok</option></select><button class="ghost" onclick="this.textContent='Tanggal Terpilih: '+document.getElementById('tgl').value">Pilih Tanggal Ini</button>
-<div class="card"><h3>dr. H. Cucu <span class="badge">BUKA</span></h3><p>Jam praktik 08.00–15.00 · sisa antrean 5</p></div>
-<div class="card"><h3>dr. Adi Irmas <span class="badge">BUKA</span></h3><p>Jam praktik 15.00–21.00 · sisa antrean 8</p></div>
-<div class="card"><h3>dr. Budi <span class="badge red">TUTUP</span></h3><p>Jam praktik 19.00–21.00 · tidak dapat dipilih</p></div>
-<button onclick="go(5)">Lanjut Isi Keluhan</button><button class="ghost" onclick="go(3)">Kembali</button></section>
+<label>Tanggal Daftar</label><select id="tanggal" onchange="state.tanggal=this.value"><option>Hari ini</option><option>Besok</option></select>
+<button class="ghost" id="btnTgl" onclick="confirmDate()">Pilih Tanggal Ini</button><p class="note" id="tglInfo"></p>
+<p class="note">Klik dokter yang BUKA. Dokter TUTUP tidak bisa dipilih.</p><div id="dokterList"></div><p class="err" id="errDokter"></p>
+<button class="btn" id="btnDokter" disabled onclick="go(5);renderSummary()">Lanjut Isi Keluhan</button><button class="btn ghost" onclick="go(3)">Kembali</button></section>
 
 <section class="screen" id="s5"><h2>Langkah 4: Keluhan dan Konfirmasi</h2><div class="steps"><i class="on">1</i><i class="on">2</i><i class="on">3</i><i class="on">4</i><i>5</i></div>
-<div class="card"><h3>RINGKASAN</h3><p>WIJI FIKO TEREN · Klinik Pratama UMM<br>Poli Umum · dr. H. Cucu · hari ini</p></div>
-<label>Keluhan</label><textarea rows="4" placeholder="Silakan isi keluhan ..."></textarea>
-<button onclick="go(6)">Daftar Pelayanan</button><button class="ghost" onclick="go(4)">Kembali</button></section>
+<div class="card"><h3>RINGKASAN</h3><p id="ringkasan"></p></div>
+<label>Keluhan</label><textarea id="keluhan" rows="4" placeholder="Silakan isi keluhan ..." oninput="validateKeluhan()"></textarea>
+<p class="err" id="errKeluhan"></p>
+<button class="btn" id="btnDaftar" disabled onclick="submitDaftar()">Daftar Pelayanan</button><button class="btn ghost" onclick="go(4)">Kembali</button></section>
 
 <section class="screen" id="s6"><h2>Langkah 5: Nomor Antrean</h2><div class="steps"><i class="on">1</i><i class="on">2</i><i class="on">3</i><i class="on">4</i><i class="on">5</i></div>
-<p style="text-align:center">Nomor Antrean Kamu</p><div class="queue">A2-1</div>
-<div class="card"><h3>DETAIL ANTREAN</h3><p>Poli Umum · dr. H. Cucu<br>Sisa antrean 0 · sedang dipanggil: —<br>Estimasi dilayani 08.15</p></div>
-<label><input type="checkbox" checked style="width:auto"> Ingatkan saya 30 menit sebelum estimasi dilayani</label>
-<button class="blue" onclick="go(1)">Kembali ke Beranda</button></section>
-</main><nav><b>Home</b><span>Kartu</span><span>FAQ</span><span>Profil</span></nav></div>
-<script>function go(n){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('s'+n).classList.add('active');window.scrollTo(0,0)}</script>
-</body></html>
+<p style="text-align:center">Nomor Antrean Kamu</p><div class="queue" id="nomor"></div>
+<div class="card"><h3>DETAIL ANTREAN</h3><p id="detail"></p></div>
+<label class="check"><input type="checkbox" id="reminder" checked> Ingatkan saya 30 menit sebelum estimasi dilayani</label>
+<button class="btn ghost" onclick="batal()">Batalkan Antrean</button>
+<button class="btn blue" onclick="go(1)">Kembali ke Beranda</button></section>
+
+<section class="screen" id="s7"><h2>Antrean Saya</h2><div id="antreanSaya"></div>
+<button class="btn blue" onclick="go(1)">Kembali ke Beranda</button></section>
+
+<section class="screen" id="s8"><h2 id="tabTitle">Kartu Peserta</h2><div class="card"><h3>KARTU PESERTA</h3><p>WIJI FIKO TEREN<br>No. Kartu 0001234567890<br>Kelas 2 · Aktif</p></div>
+<button class="btn blue" onclick="go(1)">Kembali ke Beranda</button></section>
+</main>
+<nav><button class="on" onclick="tab(this,1)">Home</button><button onclick="tab(this,8,'Kartu Peserta')">Kartu</button><button onclick="tab(this,8,'FAQ')">FAQ</button><button onclick="tab(this,8,'Profil')">Profil</button></nav>
+</div><div class="toast" id="toast"></div>
+<script>
+const POLI=[
+ {id:'umum',nama:'POLI UMUM',kode:'A',kuota:12,dokter:[{nama:'dr. H. Cucu',jam:'08.00–15.00',buka:true,sisa:5},{nama:'dr. Adi Irmas',jam:'15.00–21.00',buka:true,sisa:8},{nama:'dr. Budi',jam:'19.00–21.00',buka:false,sisa:0}]},
+ {id:'gigi',nama:'POLI GIGI',kode:'B',kuota:3,dokter:[{nama:'drg. Sari',jam:'09.00–13.00',buka:true,sisa:3},{nama:'drg. Rudi',jam:'13.00–16.00',buka:false,sisa:0}]},
+ {id:'kia',nama:'POLI KIA',kode:'C',kuota:0,dokter:[{nama:'Bidan Rina',jam:'08.00–12.00',buka:false,sisa:0}]}
+];
+let state={peserta:'WIJI FIKO TEREN',poli:null,dokter:null,tanggal:'Hari ini',nomor:null,keluhan:''};
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+function go(n){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('s'+n).classList.add('active');if(n===7)renderAntrean();window.scrollTo(0,0)}
+function tab(btn,n,title){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');if(title)document.getElementById('tabTitle').textContent=title;go(n)}
+function renderKuota(){document.getElementById('kuotaHome').textContent=POLI.map(p=>p.nama.replace('POLI ','')+' '+(p.kuota>0?p.kuota:'penuh')).join(' · ');
+ const w=document.getElementById('warnKuota');if(w){const low=POLI.find(p=>p.kuota>0&&p.kuota<=3);w.textContent=low?('Kuota '+low.nama+' tersisa '+low.kuota+', segera daftar sebelum habis.'):''}}
+function renderPoli(){document.getElementById('poliList').innerHTML=POLI.map(p=>`
+ <button class="card ${state.poli&&state.poli.id===p.id?'selected':''}" ${p.kuota===0?'disabled':''} onclick="pilihPoli('${p.id}')">
+ <h3>${p.nama} <span class="badge ${p.kuota===0?'red':p.kuota<=3?'orange':''}">${p.kuota===0?'PENUH':p.kuota}</span></h3>
+ <p>${p.dokter[0].nama} · ${p.kuota===0?'Kuota habis, coba besok':'Klik untuk memilih poli ini'}</p></button>`).join('')}
+function pilihPoli(id){state.poli=POLI.find(p=>p.id===id);state.dokter=null;renderPoli();renderDokter();
+ document.getElementById('btnPoli').disabled=false;document.getElementById('errPoli').textContent='';toast(state.poli.nama+' dipilih, sisa kuota '+state.poli.kuota)}
+function renderDokter(){const el=document.getElementById('dokterList');if(!state.poli){el.innerHTML='<p class="note">Pilih poli dulu.</p>';return}
+ el.innerHTML=state.poli.dokter.map((d,i)=>`
+ <button class="card ${state.dokter===d?'selected':''}" ${d.buka?'':'disabled'} onclick="pilihDokter(${i})">
+ <h3>${d.nama} <span class="badge ${d.buka?'':'red'}">${d.buka?'BUKA':'TUTUP'}</span></h3>
+ <p>Jam praktik ${d.jam}${d.buka?' · sisa antrean '+d.sisa:' · tidak dapat dipilih'}</p></button>`).join('');
+ document.getElementById('btnDokter').disabled=!state.dokter}
+function pilihDokter(i){state.dokter=state.poli.dokter[i];renderDokter();toast(state.dokter.nama+' dipilih')}
+function confirmDate(){state.tanggal=document.getElementById('tanggal').value;document.getElementById('tglInfo').textContent='Tanggal terpilih: '+state.tanggal;toast('Tanggal '+state.tanggal+' terkonfirmasi')}
+function renderSummary(){document.getElementById('ringkasan').innerHTML=state.peserta+'<br>Klinik Pratama UMM<br>'+state.poli.nama+' · '+state.dokter.nama+'<br>'+state.tanggal+' · jam praktik '+state.dokter.jam}
+function validateKeluhan(){const v=document.getElementById('keluhan').value.trim();state.keluhan=v;
+ document.getElementById('btnDaftar').disabled=v.length<3;
+ document.getElementById('errKeluhan').textContent=v.length&&v.length<3?'Keluhan terlalu singkat, jelaskan sedikit lagi.':''}
+function submitDaftar(){if(state.poli.kuota<=0){toast('Maaf, kuota baru saja habis.');return}
+ state.poli.kuota--;state.nomor=state.poli.kode+'2-'+(13-state.poli.kuota);
+ document.getElementById('nomor').textContent=state.nomor;
+ document.getElementById('detail').innerHTML=state.peserta+'<br>'+state.poli.nama+' · '+state.dokter.nama+'<br>'+state.tanggal+' · estimasi dilayani 08.15<br>Keluhan: '+state.keluhan;
+ renderKuota();renderPoli();go(6);toast('Pendaftaran berhasil, nomor antrean '+state.nomor)}
+function renderAntrean(){document.getElementById('antreanSaya').innerHTML=state.nomor?
+ '<div class="card"><h3>NOMOR ANTREAN '+state.nomor+'</h3><p>'+state.poli.nama+' · '+state.dokter.nama+'<br>'+state.tanggal+' · estimasi 08.15</p></div>'
+ :'<p class="note">Belum ada antrean aktif. Tekan Ambil Antrean di Beranda untuk mendaftar.</p>'}
+function batal(){if(!state.nomor)return;state.poli.kuota++;toast('Antrean '+state.nomor+' dibatalkan, kuota dikembalikan');state.nomor=null;renderKuota();renderPoli();go(1)}
+renderKuota();renderPoli();
+</script></body></html>
