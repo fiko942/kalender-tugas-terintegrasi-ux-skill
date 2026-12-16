@@ -1,110 +1,198 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Prototype Akhir WS14 — Pendaftaran Pelayanan FKTP Mobile JKN</title><style>
-*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;background:#eef3f8;margin:0;display:flex;justify-content:center;padding:20px}
-.phone{width:400px;max-width:100%;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.18)}
-header{background:#00529b;color:#fff;padding:18px 20px}header b{font-size:22px}header span{display:block;color:#c8e1ff;margin-top:4px}
-main{padding:18px;min-height:600px}.screen{display:none}.screen.active{display:block}h2{color:#003c78;margin:4px 0 12px}
-.steps{display:flex;gap:9px;margin:12px 0}.steps i{width:34px;height:34px;border-radius:50%;background:#aaa;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}.steps i.on{background:#009646}
-.card{border:2px solid #009646;border-radius:12px;overflow:hidden;margin:12px 0;background:#dcf2e4;text-align:left;width:100%;padding:0;color:#222;font-size:16px}
-.card h3{background:#009646;color:#fff;margin:0;padding:9px 12px;font-size:16px}.card p{margin:8px 12px}
-button.card{cursor:pointer}button.card:hover{outline:3px solid #7fd6a8}button.card.selected{outline:4px solid #00529b;background:#cfe8ff}
-button.card:disabled{opacity:.55;cursor:not-allowed;outline:none}
-.badge{float:right;background:#009646;color:#fff;border-radius:8px;padding:4px 10px;font-weight:700}.badge.red{background:#c82828}.badge.orange{background:#e07b00}
-label{font-weight:700;color:#555;font-size:13px}select,textarea{width:100%;padding:13px;border:2px solid #009646;border-radius:10px;margin:6px 0 14px;font-size:16px}
-.btn{width:100%;padding:15px;border:0;border-radius:12px;background:#009646;color:#fff;font-size:17px;font-weight:700;cursor:pointer;margin-top:10px}
-.btn.blue{background:#00529b}.btn.ghost{background:#fff;color:#00529b;border:2px solid #00529b}.btn:disabled{background:#bbb;cursor:not-allowed}
-nav{display:flex;justify-content:space-around;border-top:1px solid #ddd;padding:6px}nav button{background:none;border:0;font-size:15px;color:#666;cursor:pointer;padding:10px}nav button.on{color:#00529b;font-weight:800}
-.queue{font-size:68px;font-weight:800;color:#009646;text-align:center;margin:16px}.note{color:#666;font-size:14px}.warn{color:#c82828;font-weight:700}
-.guide{background:#fff4d6;border:2px solid #e0a800;border-radius:12px;padding:12px;margin:12px 0}
-.check{display:flex;gap:10px;align-items:center;font-size:15px;color:#222;margin:14px 0}.check input{width:22px;height:22px}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:12px 18px;border-radius:10px;display:none;max-width:90%}
-.err{color:#c82828;font-size:14px;min-height:20px}
-</style></head><body><div class="phone">
-<header><b>Mobile JKN</b><span>Pendaftaran Pelayanan — Faskes Tingkat Pertama</span></header><main>
+<title>Prototype Akhir WS14 — Pendaftaran Pelayanan FKTP Mobile JKN</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body{font-family:Inter,system-ui,sans-serif;background:linear-gradient(135deg,#dbeafe,#dcfce7)}
+.phone{width:400px;max-width:96vw;height:820px;max-height:96vh;background:#f4f7fb;border:12px solid #111;border-radius:52px;overflow:hidden;position:relative;box-shadow:0 30px 70px rgba(0,0,0,.35);display:flex;flex-direction:column}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:110px;height:26px;background:#111;border-radius:20px;z-index:30}
+.screen{display:none}.screen.active{display:block;animation:fade .25s}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+main{flex:1;overflow-y:auto;padding-bottom:16px}main::-webkit-scrollbar{width:0}
+.cardbtn{transition:.15s}.cardbtn:hover{transform:translateY(-2px)}.cardbtn.selected{outline:3px solid #00529b;background:#dbeafe}
+details summary{cursor:pointer}
+</style></head>
+<body class="min-h-screen flex items-center justify-center p-4">
+<div class="phone">
+<div class="notch"></div>
+<header class="bg-gradient-to-br from-[#003c78] via-[#00529b] to-[#009646] text-white pt-12 pb-5 px-5 rounded-b-[28px] shadow-lg">
+<div class="flex justify-between text-xs opacity-90"><span id="clock">09.41</span><span>5G ▰▰▰▱ 🔋</span></div>
+<div class="flex items-center gap-3 mt-4"><div class="w-12 h-12 rounded-2xl bg-white text-[#00529b] grid place-items-center font-black text-xl">JKN</div>
+<div><h1 class="font-extrabold text-xl leading-tight">Mobile JKN</h1><p class="text-blue-100 text-xs">Pendaftaran Pelayanan · Faskes Tingkat Pertama</p></div></div>
+</header>
+<main id="main" class="px-4 pt-4">
 
-<section class="screen active" id="s1"><h2>Beranda Antrian</h2>
-<p><b>Hi, WIJI FIKO TEREN</b><br><span style="color:#009646">Semua Keluarga Anda Terlindungi (Aktif)</span></p>
-<div class="card"><h3>KLINIK PRATAMA UMM</h3><p>Jl. Raya Tlogomas No. 246<br>Telepon 0341-464318</p></div>
-<div class="card"><h3>KUOTA HARI INI</h3><p id="kuotaHome"></p></div>
-<div class="guide"><b>Panduan singkat</b><br>Pilih poli yang kuotanya tersedia, lalu pilih jadwal dokter.</div><p class="warn" id="warnKuota"></p>
-<button class="btn blue" onclick="go(2)">Ambil Antrean</button>
-<button class="btn ghost" onclick="go(7)">Lihat Antrean Saya</button></section>
+<section class="screen active" id="s-home">
+<p class="text-sm text-slate-500">Selamat datang,</p><h2 class="font-extrabold text-lg" id="helloName">WIJI FIKO TEREN</h2>
+<p class="text-emerald-600 text-sm font-semibold">✓ Semua Keluarga Anda Terlindungi (Aktif)</p>
+<div class="bg-white rounded-3xl shadow p-4 mt-4 border-l-8 border-emerald-600">
+<p class="text-xs font-bold text-slate-400">FKTP TERDAFTAR</p><h3 class="font-extrabold">KLINIK PRATAMA UMM</h3>
+<p class="text-sm text-slate-500">Jl. Raya Tlogomas No. 246<br>Telepon 0341-464318</p></div>
+<div class="bg-white rounded-3xl shadow p-4 mt-3"><p class="text-xs font-bold text-slate-400 mb-2">KUOTA HARI INI</p><div id="kuotaHome" class="grid grid-cols-3 gap-2 text-center"></div></div>
+<div class="bg-amber-50 border-2 border-amber-400 rounded-3xl p-4 mt-3 text-sm"><b>Panduan singkat</b><br>Pilih poli yang kuotanya tersedia, lalu pilih tanggal dan jadwal dokter.</div><p id="warnKuota" class="text-red-600 font-bold text-sm mt-2"></p>
+<button onclick="go('s-step1')" class="w-full mt-4 bg-[#00529b] hover:bg-[#003c78] text-white font-bold py-4 rounded-2xl shadow-lg">Ambil Antrean</button>
+<button onclick="go('s-antrean')" class="w-full mt-2 bg-white text-[#00529b] border-2 border-[#00529b] font-bold py-3 rounded-2xl">Lihat Antrean Saya <span id="badgeAntrean" class="bg-red-600 text-white text-xs rounded-full px-2 py-0.5 hidden"></span></button>
+<div class="grid grid-cols-4 gap-2 mt-4 text-center text-[11px] font-semibold text-slate-600">
+<button onclick="go('s-kartu')" class="bg-white rounded-2xl shadow py-3">🪪<br>Info Peserta</button>
+<button onclick="go('s-antrean')" class="bg-white rounded-2xl shadow py-3">🎟️<br>Antrean</button>
+<button onclick="go('s-faq')" class="bg-white rounded-2xl shadow py-3">❓<br>FAQ</button>
+<button onclick="go('s-profil')" class="bg-white rounded-2xl shadow py-3">👤<br>Profil</button></div>
+</section>
 
-<section class="screen" id="s2"><h2>Langkah 1: Peserta dan FKTP</h2><div class="steps"><i class="on">1</i><i>2</i><i>3</i><i>4</i><i>5</i></div>
-<label>Peserta</label><select id="peserta" onchange="state.peserta=this.value"><option>WIJI FIKO TEREN</option><option>SRI WAHYUNI (Ibu)</option><option>DAFFA FARHAN (Anak)</option></select>
-<div class="card"><h3>KLINIK PRATAMA UMM</h3><p>FKTP terdaftar<br>Jl. Raya Tlogomas No. 246 · 0341-464318</p></div>
-<button class="btn" onclick="go(3)">Lanjut Pilih Poli</button><button class="btn ghost" onclick="go(1)">Kembali</button></section>
+<section class="screen" id="s-step1"><h2 class="font-extrabold text-lg">Langkah 1 · Peserta dan FKTP</h2><div class="steps"></div>
+<label class="text-xs font-bold text-slate-500">PESERTA</label>
+<select id="peserta" class="w-full p-3.5 rounded-2xl border-2 border-emerald-600 bg-white mt-1 mb-3"></select>
+<div class="bg-emerald-50 border-2 border-emerald-600 rounded-3xl p-4"><p class="text-xs font-bold text-emerald-700">FKTP</p>
+<h3 class="font-extrabold">KLINIK PRATAMA UMM</h3><p class="text-sm text-slate-500">Jl. Raya Tlogomas No. 246 · 0341-464318</p></div>
+<button onclick="go('s-step2')" class="w-full mt-4 bg-emerald-600 text-white font-bold py-4 rounded-2xl shadow">Lanjut Pilih Poli</button>
+<button onclick="go('s-home')" class="w-full mt-2 bg-white border-2 border-slate-300 font-bold py-3 rounded-2xl">Kembali</button></section>
 
-<section class="screen" id="s3"><h2>Langkah 2: Pilih Poli</h2><div class="steps"><i class="on">1</i><i class="on">2</i><i>3</i><i>4</i><i>5</i></div>
-<p class="note">Klik kartu poli. Sisa kuota tampil sebelum formulir keluhan. Poli penuh tidak bisa dipilih.</p>
-<div id="poliList"></div><p class="err" id="errPoli"></p>
-<button class="btn" id="btnPoli" disabled onclick="go(4)">Lanjut Pilih Jadwal</button><button class="btn ghost" onclick="go(2)">Kembali</button></section>
+<section class="screen" id="s-step2"><h2 class="font-extrabold text-lg">Langkah 2 · Pilih Poli</h2><div class="steps"></div>
+<p class="text-sm text-slate-500 mb-3">Klik kartu poli. Sisa kuota tampil sebelum formulir keluhan. Poli penuh tidak bisa dipilih.</p>
+<div id="poliList" class="space-y-3"></div><p id="errPoli" class="text-red-600 text-sm mt-2"></p>
+<button id="btnPoli" disabled onclick="go('s-step3')" class="w-full mt-4 bg-emerald-600 disabled:bg-slate-300 text-white font-bold py-4 rounded-2xl shadow">Lanjut Pilih Jadwal</button>
+<button onclick="go('s-step1')" class="w-full mt-2 bg-white border-2 border-slate-300 font-bold py-3 rounded-2xl">Kembali</button></section>
 
-<section class="screen" id="s4"><h2>Langkah 3: Tanggal dan Jadwal</h2><div class="steps"><i class="on">1</i><i class="on">2</i><i class="on">3</i><i>4</i><i>5</i></div>
-<label>Tanggal Daftar</label><select id="tanggal" onchange="state.tanggal=this.value"><option>Hari ini</option><option>Besok</option></select>
-<button class="ghost" id="btnTgl" onclick="confirmDate()">Pilih Tanggal Ini</button><p class="note" id="tglInfo"></p>
-<p class="note">Klik dokter yang BUKA. Dokter TUTUP tidak bisa dipilih.</p><div id="dokterList"></div><p class="err" id="errDokter"></p>
-<button class="btn" id="btnDokter" disabled onclick="go(5);renderSummary()">Lanjut Isi Keluhan</button><button class="btn ghost" onclick="go(3)">Kembali</button></section>
+<section class="screen" id="s-step3"><h2 class="font-extrabold text-lg">Langkah 3 · Tanggal dan Jadwal</h2><div class="steps"></div>
+<label class="text-xs font-bold text-slate-500">TANGGAL DAFTAR — KLIK UNTUK MEMILIH TANGGAL</label>
+<input type="date" id="tanggal" class="w-full p-3.5 rounded-2xl border-2 border-emerald-600 bg-white mt-1">
+<p id="tglInfo" class="text-sm text-[#00529b] font-semibold mt-2"></p>
+<button onclick="confirmDate()" class="w-full mt-2 bg-white border-2 border-[#00529b] text-[#00529b] font-bold py-3 rounded-2xl">Pilih Tanggal Ini</button>
+<p class="text-sm text-slate-500 mt-3 mb-2">Klik dokter yang BUKA. Dokter TUTUP tidak bisa dipilih.</p>
+<div id="dokterList" class="space-y-3"></div>
+<button id="btnDokter" disabled onclick="renderSummary();go('s-step4')" class="w-full mt-4 bg-emerald-600 disabled:bg-slate-300 text-white font-bold py-4 rounded-2xl shadow">Lanjut Isi Keluhan</button>
+<button onclick="go('s-step2')" class="w-full mt-2 bg-white border-2 border-slate-300 font-bold py-3 rounded-2xl">Kembali</button></section>
 
-<section class="screen" id="s5"><h2>Langkah 4: Keluhan dan Konfirmasi</h2><div class="steps"><i class="on">1</i><i class="on">2</i><i class="on">3</i><i class="on">4</i><i>5</i></div>
-<div class="card"><h3>RINGKASAN</h3><p id="ringkasan"></p></div>
-<label>Keluhan</label><textarea id="keluhan" rows="4" placeholder="Silakan isi keluhan ..." oninput="validateKeluhan()"></textarea>
-<p class="err" id="errKeluhan"></p>
-<button class="btn" id="btnDaftar" disabled onclick="submitDaftar()">Daftar Pelayanan</button><button class="btn ghost" onclick="go(4)">Kembali</button></section>
+<section class="screen" id="s-step4"><h2 class="font-extrabold text-lg">Langkah 4 · Keluhan dan Konfirmasi</h2><div class="steps"></div>
+<div class="bg-emerald-50 border-2 border-emerald-600 rounded-3xl p-4"><p class="text-xs font-bold text-emerald-700">RINGKASAN</p><p id="ringkasan" class="text-sm mt-1"></p></div>
+<label class="text-xs font-bold text-slate-500 block mt-4">KELUHAN</label>
+<textarea id="keluhan" rows="4" placeholder="Silakan isi keluhan ..." class="w-full p-3.5 rounded-2xl border-2 border-emerald-600 bg-white mt-1"></textarea>
+<p id="errKeluhan" class="text-red-600 text-sm"></p>
+<button id="btnDaftar" disabled onclick="submitDaftar()" class="w-full mt-3 bg-emerald-600 disabled:bg-slate-300 text-white font-bold py-4 rounded-2xl shadow">Daftar Pelayanan</button>
+<button onclick="go('s-step3')" class="w-full mt-2 bg-white border-2 border-slate-300 font-bold py-3 rounded-2xl">Kembali</button></section>
 
-<section class="screen" id="s6"><h2>Langkah 5: Nomor Antrean</h2><div class="steps"><i class="on">1</i><i class="on">2</i><i class="on">3</i><i class="on">4</i><i class="on">5</i></div>
-<p style="text-align:center">Nomor Antrean Kamu</p><div class="queue" id="nomor"></div>
-<div class="card"><h3>DETAIL ANTREAN</h3><p id="detail"></p></div>
-<label class="check"><input type="checkbox" id="reminder" checked> Ingatkan saya 30 menit sebelum estimasi dilayani</label>
-<button class="btn ghost" onclick="batal()">Batalkan Antrean</button>
-<button class="btn blue" onclick="go(1)">Kembali ke Beranda</button></section>
+<section class="screen" id="s-step5"><h2 class="font-extrabold text-lg">Langkah 5 · Nomor Antrean</h2><div class="steps"></div>
+<div class="bg-white rounded-[28px] shadow-lg p-5 text-center mt-2">
+<p class="text-sm text-slate-500">Nomor Antrean Kamu</p><p id="nomor" class="text-7xl font-black text-emerald-600 my-3">A2-1</p>
+<div class="border-t border-dashed pt-3 text-left text-sm" id="detail"></div></div>
+<label class="flex gap-3 items-center bg-white rounded-2xl shadow p-4 mt-3 text-sm font-semibold"><input type="checkbox" id="reminder" checked class="w-5 h-5"> Ingatkan saya 30 menit sebelum estimasi dilayani</label>
+<button onclick="go('s-antrean')" class="w-full mt-4 bg-white border-2 border-[#00529b] text-[#00529b] font-bold py-3 rounded-2xl">Lihat Antrean Saya</button>
+<button onclick="go('s-home')" class="w-full mt-2 bg-[#00529b] text-white font-bold py-4 rounded-2xl shadow">Kembali ke Beranda</button></section>
 
-<section class="screen" id="s7"><h2>Antrean Saya</h2><div id="antreanSaya"></div>
-<button class="btn blue" onclick="go(1)">Kembali ke Beranda</button></section>
+<section class="screen" id="s-antrean"><h2 class="font-extrabold text-lg">Antrean Saya</h2>
+<p class="text-sm text-slate-500 mb-3">Tersimpan di perangkat ini (localStorage), tetap ada setelah halaman dimuat ulang.</p>
+<div id="antreanList" class="space-y-3"></div>
+<button onclick="go('s-home')" class="w-full mt-4 bg-[#00529b] text-white font-bold py-4 rounded-2xl">Kembali ke Beranda</button></section>
 
-<section class="screen" id="s8"><h2 id="tabTitle">Kartu Peserta</h2><div class="card"><h3>KARTU PESERTA</h3><p>WIJI FIKO TEREN<br>No. Kartu 0001234567890<br>Kelas 2 · Aktif</p></div>
-<button class="btn blue" onclick="go(1)">Kembali ke Beranda</button></section>
+<section class="screen" id="s-kartu"><h2 class="font-extrabold text-lg">Kartu Peserta</h2>
+<div class="rounded-[28px] p-5 text-white shadow-xl bg-gradient-to-br from-[#00529b] to-[#009646] mt-2">
+<p class="text-xs opacity-80">BPJS KESEHATAN · KARTU INDONESIA SEHAT</p>
+<p class="font-black text-xl mt-4" id="cardName">WIJI FIKO TEREN</p>
+<p class="tracking-widest mt-1">0001 2345 6789 0</p>
+<div class="flex justify-between text-sm mt-4"><span>Kelas 2</span><span class="bg-white text-emerald-700 font-bold px-2 rounded-full">AKTIF</span></div></div>
+<div class="bg-white rounded-3xl shadow p-4 mt-3 text-sm space-y-2">
+<p><b>FKTP:</b> Klinik Pratama UMM</p><p><b>Jenis Peserta:</b> Pekerja Penerima Upah</p>
+<p><b>Masa Berlaku:</b> Seumur hidup selama iuran dibayar</p></div>
+<h3 class="font-bold mt-4 mb-2">Anggota Keluarga</h3><div id="keluarga" class="space-y-2"></div>
+<button onclick="go('s-home')" class="w-full mt-4 bg-[#00529b] text-white font-bold py-4 rounded-2xl">Kembali ke Beranda</button></section>
+
+<section class="screen" id="s-faq"><h2 class="font-extrabold text-lg">Pertanyaan yang Sering Diajukan</h2><div class="space-y-2 mt-3" id="faqList"></div>
+<button onclick="go('s-home')" class="w-full mt-4 bg-[#00529b] text-white font-bold py-4 rounded-2xl">Kembali ke Beranda</button></section>
+
+<section class="screen" id="s-profil"><h2 class="font-extrabold text-lg">Profil</h2>
+<div class="bg-white rounded-3xl shadow p-5 text-center mt-2">
+<div class="w-20 h-20 mx-auto rounded-full bg-[#00529b] text-white grid place-items-center text-3xl font-black" id="avatar">W</div>
+<p class="font-extrabold mt-2" id="profilName">WIJI FIKO TEREN</p><p class="text-sm text-slate-500" id="profilEmail">wiji.fiko@student.umm.ac.id</p></div>
+<label class="text-xs font-bold text-slate-500 block mt-4">NAMA</label>
+<input id="editNama" class="w-full p-3.5 rounded-2xl border-2 border-slate-300 bg-white mt-1">
+<label class="text-xs font-bold text-slate-500 block mt-3">EMAIL</label>
+<input id="editEmail" type="email" class="w-full p-3.5 rounded-2xl border-2 border-slate-300 bg-white mt-1">
+<label class="text-xs font-bold text-slate-500 block mt-3">NOMOR HP</label>
+<input id="editHp" class="w-full p-3.5 rounded-2xl border-2 border-slate-300 bg-white mt-1">
+<button onclick="simpanProfil()" class="w-full mt-4 bg-emerald-600 text-white font-bold py-4 rounded-2xl shadow">Simpan Profil</button>
+<button onclick="resetData()" class="w-full mt-2 bg-white border-2 border-red-300 text-red-600 font-bold py-3 rounded-2xl">Reset Data Prototype</button>
+<p class="text-xs text-slate-400 mt-3 text-center">Data profil dan antrean hanya tersimpan di localStorage browser ini, bukan database.</p></section>
 </main>
-<nav><button class="on" onclick="tab(this,1)">Home</button><button onclick="tab(this,8,'Kartu Peserta')">Kartu</button><button onclick="tab(this,8,'FAQ')">FAQ</button><button onclick="tab(this,8,'Profil')">Profil</button></nav>
-</div><div class="toast" id="toast"></div>
+
+<nav class="bg-white border-t shadow-[0_-4px_20px_rgba(0,0,0,.08)] grid grid-cols-4 text-[11px] font-bold text-slate-500 pb-3 pt-1">
+<button data-nav="s-home" onclick="go('s-home')" class="py-1">🏠<br>Home</button>
+<button data-nav="s-kartu" onclick="go('s-kartu')" class="py-1">🪪<br>Kartu</button>
+<button data-nav="s-faq" onclick="go('s-faq')" class="py-1">❓<br>FAQ</button>
+<button data-nav="s-profil" onclick="go('s-profil')" class="py-1">👤<br>Profil</button></nav>
+<div id="toast" class="absolute left-1/2 -translate-x-1/2 bottom-24 bg-slate-900 text-white text-sm px-4 py-3 rounded-2xl shadow-xl hidden z-40 max-w-[90%] text-center"></div>
+</div>
 <script>
+const KEY='mjkn-prototype-ws14';
 const POLI=[
- {id:'umum',nama:'POLI UMUM',kode:'A',kuota:12,dokter:[{nama:'dr. H. Cucu',jam:'08.00–15.00',buka:true,sisa:5},{nama:'dr. Adi Irmas',jam:'15.00–21.00',buka:true,sisa:8},{nama:'dr. Budi',jam:'19.00–21.00',buka:false,sisa:0}]},
- {id:'gigi',nama:'POLI GIGI',kode:'B',kuota:3,dokter:[{nama:'drg. Sari',jam:'09.00–13.00',buka:true,sisa:3},{nama:'drg. Rudi',jam:'13.00–16.00',buka:false,sisa:0}]},
- {id:'kia',nama:'POLI KIA',kode:'C',kuota:0,dokter:[{nama:'Bidan Rina',jam:'08.00–12.00',buka:false,sisa:0}]}
+ {id:'umum',nama:'POLI UMUM',kode:'A',kuotaAwal:12,dokter:[{nama:'dr. H. Cucu',jam:'08.00–15.00',buka:true},{nama:'dr. Adi Irmas',jam:'15.00–21.00',buka:true},{nama:'dr. Budi',jam:'19.00–21.00',buka:false}]},
+ {id:'gigi',nama:'POLI GIGI',kode:'B',kuotaAwal:3,dokter:[{nama:'drg. Sari',jam:'09.00–13.00',buka:true},{nama:'drg. Rudi',jam:'13.00–16.00',buka:false}]},
+ {id:'kia',nama:'POLI KIA',kode:'C',kuotaAwal:0,dokter:[{nama:'Bidan Rina',jam:'08.00–12.00',buka:false}]}
 ];
-let state={peserta:'WIJI FIKO TEREN',poli:null,dokter:null,tanggal:'Hari ini',nomor:null,keluhan:''};
-function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
-function go(n){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('s'+n).classList.add('active');if(n===7)renderAntrean();window.scrollTo(0,0)}
-function tab(btn,n,title){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');if(title)document.getElementById('tabTitle').textContent=title;go(n)}
-function renderKuota(){document.getElementById('kuotaHome').textContent=POLI.map(p=>p.nama.replace('POLI ','')+' '+(p.kuota>0?p.kuota:'penuh')).join(' · ');
- const w=document.getElementById('warnKuota');if(w){const low=POLI.find(p=>p.kuota>0&&p.kuota<=3);w.textContent=low?('Kuota '+low.nama+' tersisa '+low.kuota+', segera daftar sebelum habis.'):''}}
-function renderPoli(){document.getElementById('poliList').innerHTML=POLI.map(p=>`
- <button class="card ${state.poli&&state.poli.id===p.id?'selected':''}" ${p.kuota===0?'disabled':''} onclick="pilihPoli('${p.id}')">
- <h3>${p.nama} <span class="badge ${p.kuota===0?'red':p.kuota<=3?'orange':''}">${p.kuota===0?'PENUH':p.kuota}</span></h3>
- <p>${p.dokter[0].nama} · ${p.kuota===0?'Kuota habis, coba besok':'Klik untuk memilih poli ini'}</p></button>`).join('')}
-function pilihPoli(id){state.poli=POLI.find(p=>p.id===id);state.dokter=null;renderPoli();renderDokter();
- document.getElementById('btnPoli').disabled=false;document.getElementById('errPoli').textContent='';toast(state.poli.nama+' dipilih, sisa kuota '+state.poli.kuota)}
-function renderDokter(){const el=document.getElementById('dokterList');if(!state.poli){el.innerHTML='<p class="note">Pilih poli dulu.</p>';return}
- el.innerHTML=state.poli.dokter.map((d,i)=>`
- <button class="card ${state.dokter===d?'selected':''}" ${d.buka?'':'disabled'} onclick="pilihDokter(${i})">
- <h3>${d.nama} <span class="badge ${d.buka?'':'red'}">${d.buka?'BUKA':'TUTUP'}</span></h3>
- <p>Jam praktik ${d.jam}${d.buka?' · sisa antrean '+d.sisa:' · tidak dapat dipilih'}</p></button>`).join('');
- document.getElementById('btnDokter').disabled=!state.dokter}
-function pilihDokter(i){state.dokter=state.poli.dokter[i];renderDokter();toast(state.dokter.nama+' dipilih')}
-function confirmDate(){state.tanggal=document.getElementById('tanggal').value;document.getElementById('tglInfo').textContent='Tanggal terpilih: '+state.tanggal;toast('Tanggal '+state.tanggal+' terkonfirmasi')}
-function renderSummary(){document.getElementById('ringkasan').innerHTML=state.peserta+'<br>Klinik Pratama UMM<br>'+state.poli.nama+' · '+state.dokter.nama+'<br>'+state.tanggal+' · jam praktik '+state.dokter.jam}
-function validateKeluhan(){const v=document.getElementById('keluhan').value.trim();state.keluhan=v;
+const KELUARGA=['WIJI FIKO TEREN','SRI WAHYUNI (Ibu)','DAFFA FARHAN (Anak)'];
+let db=JSON.parse(localStorage.getItem(KEY)||'null')||{profil:{nama:'WIJI FIKO TEREN',email:'wiji.fiko@student.umm.ac.id',hp:'081234567890'},antrean:[],counter:0};
+let sel={poli:null,dokter:null,tanggal:null};
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2800)}
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');
+ document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('text-[#00529b]',b.dataset.nav===id));
+ document.getElementById('main').scrollTop=0;renderAll()}
+function kuota(p){return p.kuotaAwal-db.antrean.filter(a=>a.poliId===p.id&&a.status==='Aktif').length}
+function fmtTgl(iso){return new Date(iso+'T00:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function renderSteps(){const map={'s-step1':1,'s-step2':2,'s-step3':3,'s-step4':4,'s-step5':5};
+ document.querySelectorAll('.screen').forEach(s=>{const el=s.querySelector('.steps');if(!el)return;const cur=map[s.id]||0;
+ el.className='steps flex gap-2 my-3';el.innerHTML=[1,2,3,4,5].map(i=>'<span class="w-9 h-9 rounded-full grid place-items-center font-bold text-white '+(i<=cur?'bg-emerald-600':'bg-slate-300')+'">'+i+'</span>').join('')})}
+function renderAll(){renderSteps();
+ document.getElementById('helloName').textContent=db.profil.nama;
+ document.getElementById('cardName').textContent=db.profil.nama;
+ document.getElementById('profilName').textContent=db.profil.nama;
+ document.getElementById('profilEmail').textContent=db.profil.email;
+ document.getElementById('avatar').textContent=(db.profil.nama[0]||'W').toUpperCase();
+ document.getElementById('editNama').value=db.profil.nama;document.getElementById('editEmail').value=db.profil.email;document.getElementById('editHp').value=db.profil.hp;
+ const aktif=db.antrean.filter(a=>a.status==='Aktif').length;const b=document.getElementById('badgeAntrean');
+ b.textContent=aktif;b.classList.toggle('hidden',aktif===0);
+ document.getElementById('kuotaHome').innerHTML=POLI.map(p=>{const q=kuota(p);return '<div class="rounded-2xl p-2 '+(q>0?'bg-emerald-50':'bg-red-50')+'"><p class="font-black text-lg '+(q>0?'text-emerald-700':'text-red-600')+'">'+(q>0?q:'Penuh')+'</p><p class="text-[11px] font-bold text-slate-500">'+p.nama.replace('POLI ','')+'</p></div>'}).join('');
+ const w=document.getElementById('warnKuota');if(w){const low=POLI.find(p=>kuota(p)>0&&kuota(p)<=3);w.textContent=low?('⚠ Kuota '+low.nama+' tersisa '+kuota(low)+', segera daftar sebelum habis.'):''}
+ document.getElementById('poliList').innerHTML=POLI.map(p=>{const q=kuota(p);return '<button '+(q===0?'disabled':'')+' onclick="pilihPoli(\''+p.id+'\')" class="cardbtn w-full text-left bg-white border-2 '+(sel.poli&&sel.poli.id===p.id?'selected border-[#00529b]':'border-emerald-600')+' rounded-3xl p-4 shadow disabled:opacity-50 disabled:cursor-not-allowed"><span class="float-right text-white text-xs font-bold px-2.5 py-1 rounded-full '+(q===0?'bg-red-600':q<=3?'bg-orange-500':'bg-emerald-600')+'">'+(q===0?'PENUH':'Sisa '+q)+'</span><b>'+p.nama+'</b><p class="text-sm text-slate-500">'+p.dokter[0].nama+' · '+(q===0?'Kuota habis, coba tanggal lain':'Klik untuk memilih poli ini')+'</p></button>'}).join('');
+ document.getElementById('btnPoli').disabled=!sel.poli;
+ renderDokter();renderAntrean();renderKeluarga();renderFaq();
+ const peserta=document.getElementById('peserta');if(!peserta.options.length)peserta.innerHTML=KELUARGA.map(n=>'<option>'+n+'</option>').join('');
+}
+function renderDokter(){const el=document.getElementById('dokterList');
+ if(!sel.poli){el.innerHTML='<p class="text-sm text-slate-500">Pilih poli dulu.</p>';return}
+ el.innerHTML=sel.poli.dokter.map((d,i)=>'<button '+(d.buka?'':'disabled')+' onclick="pilihDokter('+i+')" class="cardbtn w-full text-left bg-white border-2 '+(sel.dokter===d?'selected border-[#00529b]':'border-emerald-600')+' rounded-3xl p-4 shadow disabled:opacity-50 disabled:cursor-not-allowed"><span class="float-right text-white text-xs font-bold px-2.5 py-1 rounded-full '+(d.buka?'bg-emerald-600':'bg-red-600')+'">'+(d.buka?'BUKA':'TUTUP')+'</span><b>'+d.nama+'</b><p class="text-sm text-slate-500">Jam praktik '+d.jam+(d.buka?'':' · tidak dapat dipilih')+'</p></button>').join('');
+ document.getElementById('btnDokter').disabled=!(sel.dokter&&sel.tanggal)}
+function pilihPoli(id){sel.poli=POLI.find(p=>p.id===id);sel.dokter=null;renderAll();toast(sel.poli.nama+' dipilih, sisa kuota '+kuota(sel.poli))}
+function pilihDokter(i){sel.dokter=sel.poli.dokter[i];renderAll();toast(sel.dokter.nama+' dipilih')}
+function confirmDate(){const v=document.getElementById('tanggal').value;if(!v){toast('Pilih tanggal dulu');return}
+ sel.tanggal=v;document.getElementById('tglInfo').textContent='✓ Tanggal terpilih: '+fmtTgl(v);renderDokter();toast('Tanggal '+fmtTgl(v)+' terkonfirmasi')}
+function renderSummary(){document.getElementById('ringkasan').innerHTML=document.getElementById('peserta').value+'<br>Klinik Pratama UMM<br><b>'+sel.poli.nama+'</b> · '+sel.dokter.nama+'<br>'+fmtTgl(sel.tanggal)+' · jam praktik '+sel.dokter.jam}
+document.getElementById('keluhan').addEventListener('input',e=>{const v=e.target.value.trim();
  document.getElementById('btnDaftar').disabled=v.length<3;
- document.getElementById('errKeluhan').textContent=v.length&&v.length<3?'Keluhan terlalu singkat, jelaskan sedikit lagi.':''}
-function submitDaftar(){if(state.poli.kuota<=0){toast('Maaf, kuota baru saja habis.');return}
- state.poli.kuota--;state.nomor=state.poli.kode+'2-'+(13-state.poli.kuota);
- document.getElementById('nomor').textContent=state.nomor;
- document.getElementById('detail').innerHTML=state.peserta+'<br>'+state.poli.nama+' · '+state.dokter.nama+'<br>'+state.tanggal+' · estimasi dilayani 08.15<br>Keluhan: '+state.keluhan;
- renderKuota();renderPoli();go(6);toast('Pendaftaran berhasil, nomor antrean '+state.nomor)}
-function renderAntrean(){document.getElementById('antreanSaya').innerHTML=state.nomor?
- '<div class="card"><h3>NOMOR ANTREAN '+state.nomor+'</h3><p>'+state.poli.nama+' · '+state.dokter.nama+'<br>'+state.tanggal+' · estimasi 08.15</p></div>'
- :'<p class="note">Belum ada antrean aktif. Tekan Ambil Antrean di Beranda untuk mendaftar.</p>'}
-function batal(){if(!state.nomor)return;state.poli.kuota++;toast('Antrean '+state.nomor+' dibatalkan, kuota dikembalikan');state.nomor=null;renderKuota();renderPoli();go(1)}
-renderKuota();renderPoli();
+ document.getElementById('errKeluhan').textContent=v.length&&v.length<3?'Keluhan terlalu singkat, jelaskan sedikit lagi.':''});
+document.getElementById('tanggal').addEventListener('change',e=>{sel.tanggal=e.target.value||null;
+ document.getElementById('tglInfo').textContent=sel.tanggal?('Tanggal dipilih: '+fmtTgl(sel.tanggal)):'';
+  renderDokter()});
+function submitDaftar(){if(kuota(sel.poli)<=0){toast('Maaf, kuota baru saja habis.');return}
+ db.counter++;const nomor=sel.poli.kode+'2-'+db.counter;
+ const rem=document.getElementById('reminder');
+ const a={nomor,peserta:document.getElementById('peserta').value,poliId:sel.poli.id,poli:sel.poli.nama,dokter:sel.dokter.nama,tanggal:sel.tanggal,keluhan:document.getElementById('keluhan').value.trim(),status:'Aktif',pengingat:rem?rem.checked:false,dibuat:new Date().toISOString()};
+ db.antrean.unshift(a);save();
+ document.getElementById('nomor').textContent=nomor;
+ document.getElementById('detail').innerHTML=a.peserta+'<br><b>'+a.poli+'</b> · '+a.dokter+'<br>'+fmtTgl(a.tanggal)+' · estimasi dilayani 08.15<br>Keluhan: '+a.keluhan+(a.pengingat?'<br>🔔 Pengingat 30 menit sebelum dilayani aktif':'');
+ go('s-step5');toast('Pendaftaran berhasil, nomor antrean '+nomor+' tersimpan di perangkat')}
+function renderAntrean(){const el=document.getElementById('antreanList');
+ el.innerHTML=db.antrean.length?db.antrean.map((a,i)=>'<div class="bg-white rounded-3xl shadow p-4 border-l-8 '+(a.status==='Aktif'?'border-emerald-600':'border-slate-300 opacity-60')+'"><span class="float-right text-xs font-bold px-2.5 py-1 rounded-full '+(a.status==='Aktif'?'bg-emerald-100 text-emerald-700':'bg-slate-200 text-slate-500')+'">'+a.status+'</span><p class="text-3xl font-black text-emerald-600">'+a.nomor+'</p><p class="text-sm"><b>'+a.poli+'</b> · '+a.dokter+'<br>'+a.peserta+'<br>'+fmtTgl(a.tanggal)+' · estimasi 08.15<br>Keluhan: '+a.keluhan+(a.pengingat?'<br>🔔 Pengingat aktif':'')+'</p>'+(a.status==='Aktif'?'<button onclick="batal('+i+')" class="mt-3 w-full border-2 border-red-300 text-red-600 font-bold py-2.5 rounded-2xl">Batalkan Antrean</button>':'')+'</div>').join('')
+ :'<div class="bg-white rounded-3xl shadow p-6 text-center text-slate-500">Belum ada antrean.<br>Tekan Ambil Antrean di Beranda untuk mendaftar.</div>'}
+function batal(i){db.antrean[i].status='Dibatalkan';save();renderAll();toast('Antrean '+db.antrean[i].nomor+' dibatalkan, kuota dikembalikan')}
+function renderKeluarga(){document.getElementById('keluarga').innerHTML=KELUARGA.map(n=>'<div class="bg-white rounded-2xl shadow p-3.5 flex justify-between text-sm"><b>'+n+'</b><span class="text-emerald-600 font-bold">Aktif</span></div>').join('')}
+function renderFaq(){const faq=[['Bagaimana cara mengambil antrean?','Tekan Ambil Antrean di Beranda, pilih peserta, poli yang kuotanya tersedia, tanggal, dan dokter yang BUKA, lalu isi keluhan dan tekan Daftar Pelayanan.'],
+ ['Kenapa poli tidak bisa dipilih?','Kuota poli tersebut sudah penuh. Sisa kuota tampil sejak awal agar kamu tidak mengisi formulir sia-sia. Coba poli atau tanggal lain.'],
+ ['Apakah data saya tersimpan?','Prototype ini menyimpan antrean dan profil di localStorage browser perangkatmu, bukan ke database. Data tetap ada setelah halaman dimuat ulang.'],
+ ['Bisakah antrean dibatalkan?','Bisa. Buka Antrean Saya lalu tekan Batalkan Antrean. Kuota poli akan dikembalikan.']];
+ document.getElementById('faqList').innerHTML=faq.map(f=>'<details class="bg-white rounded-2xl shadow p-4"><summary class="font-bold text-sm">'+f[0]+'</summary><p class="text-sm text-slate-500 mt-2">'+f[1]+'</p></details>').join('')}
+function simpanProfil(){db.profil={nama:document.getElementById('editNama').value.trim()||db.profil.nama,email:document.getElementById('editEmail').value.trim(),hp:document.getElementById('editHp').value.trim()};save();renderAll();toast('Profil tersimpan di perangkat ini')}
+function resetData(){localStorage.removeItem(KEY);db={profil:{nama:'WIJI FIKO TEREN',email:'wiji.fiko@student.umm.ac.id',hp:'081234567890'},antrean:[],counter:0};sel={poli:null,dokter:null,tanggal:null};save();renderAll();go('s-home');toast('Data prototype direset')}
+(function init(){const t=document.getElementById('tanggal');const now=new Date();const iso=d=>d.toISOString().slice(0,10);
+ t.min=iso(now);const max=new Date(now);max.setDate(max.getDate()+14);t.max=iso(max);t.value=iso(now);sel.tanggal=t.value;
+ document.getElementById('tglInfo').textContent='Tanggal dipilih: '+fmtTgl(t.value);
+ setInterval(()=>{document.getElementById('clock').textContent=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}).replace(':','.')},1000);
+ renderAll()})();
 </script></body></html>
