@@ -102,7 +102,7 @@ details summary{cursor:pointer}
 <section class="screen" id="s-profil"><h2 class="font-extrabold text-lg">Profil</h2>
 <div class="bg-white rounded-3xl shadow p-5 text-center mt-2">
 <div class="w-20 h-20 mx-auto rounded-full bg-[#00529b] text-white grid place-items-center text-3xl font-black" id="avatar">W</div>
-<p class="font-extrabold mt-2" id="profilName">WIJI FIKO TEREN</p><p class="text-sm text-slate-500" id="profilEmail">wiji.fiko@student.umm.ac.id</p></div>
+<p class="font-extrabold mt-2" id="profilName">WIJI FIKO TEREN</p><p class="text-sm text-slate-500" id="profilEmail">wijifikoteren@webmail.umm.ac.id</p></div>
 <label class="text-xs font-bold text-slate-500 block mt-4">NAMA</label>
 <input id="editNama" class="w-full p-3.5 rounded-2xl border-2 border-slate-300 bg-white mt-1">
 <label class="text-xs font-bold text-slate-500 block mt-3">EMAIL</label>
@@ -129,7 +129,7 @@ const POLI=[
  {id:'kia',nama:'POLI KIA',kode:'C',kuotaAwal:0,dokter:[{nama:'Bidan Rina',jam:'08.00–12.00',buka:false}]}
 ];
 const KELUARGA=['WIJI FIKO TEREN','SRI WAHYUNI (Ibu)','DAFFA FARHAN (Anak)'];
-let db=JSON.parse(localStorage.getItem(KEY)||'null')||{profil:{nama:'WIJI FIKO TEREN',email:'wiji.fiko@student.umm.ac.id',hp:'081234567890'},antrean:[],counter:0};
+let db=JSON.parse(localStorage.getItem(KEY)||'null');if(db&&db.profil&&db.profil.email==='wiji.fiko@student.umm.ac.id'){db.profil.email='wijifikoteren@webmail.umm.ac.id';localStorage.setItem(KEY,JSON.stringify(db))} /* migrasi email lama */ db=db||{profil:{nama:'WIJI FIKO TEREN',email:'wijifikoteren@webmail.umm.ac.id',hp:'081234567890'},antrean:[],counter:0};
 let sel={poli:null,dokter:null,tanggal:null};
 function save(){localStorage.setItem(KEY,JSON.stringify(db))}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2800)}
@@ -191,7 +191,7 @@ function renderFaq(){const faq=[['Bagaimana cara mengambil antrean?','Tekan Ambi
  ['Bisakah antrean dibatalkan?','Bisa. Buka Antrean Saya lalu tekan Batalkan Antrean. Kuota poli akan dikembalikan.']];
  document.getElementById('faqList').innerHTML=faq.map(f=>'<details class="bg-white rounded-2xl shadow p-4"><summary class="font-bold text-sm">'+f[0]+'</summary><p class="text-sm text-slate-500 mt-2">'+f[1]+'</p></details>').join('')}
 function simpanProfil(){db.profil={nama:document.getElementById('editNama').value.trim()||db.profil.nama,email:document.getElementById('editEmail').value.trim(),hp:document.getElementById('editHp').value.trim()};save();renderAll();toast('Profil tersimpan di perangkat ini')}
-function resetData(){localStorage.removeItem(KEY);db={profil:{nama:'WIJI FIKO TEREN',email:'wiji.fiko@student.umm.ac.id',hp:'081234567890'},antrean:[],counter:0};sel={poli:null,dokter:null,tanggal:null};save();renderAll();go('s-home');toast('Data prototype direset')}
+function resetData(){localStorage.removeItem(KEY);db={profil:{nama:'WIJI FIKO TEREN',email:'wijifikoteren@webmail.umm.ac.id',hp:'081234567890'},antrean:[],counter:0};sel={poli:null,dokter:null,tanggal:null};save();renderAll();go('s-home');toast('Data prototype direset')}
 (function init(){const t=document.getElementById('tanggal');const now=new Date();const iso=d=>d.toISOString().slice(0,10);
  t.min=iso(now);const max=new Date(now);max.setDate(max.getDate()+14);t.max=iso(max);t.value=iso(now);sel.tanggal=t.value;
  document.getElementById('tglInfo').textContent='Tanggal dipilih: '+fmtTgl(t.value);
