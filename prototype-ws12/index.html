@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prototype WS12 — Pendaftaran Pelayanan FKTP Mobile JKN</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;background:#eef3f8;margin:0;display:flex;justify-content:center;padding:24px}
+.phone{width:390px;max-width:100%;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.18)}
+header{background:#00529b;color:#fff;padding:18px 20px}header b{font-size:22px}header span{display:block;color:#c8e1ff;margin-top:4px}
+main{padding:18px;min-height:560px}.screen{display:none}.screen.active{display:block}
+h2{color:#003c78;margin:4px 0 14px}.steps{display:flex;gap:10px;margin:12px 0}.steps i{width:34px;height:34px;border-radius:50%;background:#aaa;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}.steps i.on{background:#009646}
+.card{border:2px solid #009646;border-radius:12px;overflow:hidden;margin:12px 0;background:#dcf2e4}.card h3{background:#009646;color:#fff;margin:0;padding:9px 12px;font-size:16px}.card p{margin:8px 12px;color:#333}
+.badge{float:right;background:#009646;color:#fff;border-radius:8px;padding:4px 10px;font-weight:700}.badge.red{background:#c82828}
+label{font-weight:700;color:#666;font-size:13px}select,input,textarea{width:100%;box-sizing:border-box;padding:13px;border:2px solid #009646;border-radius:10px;margin:6px 0 14px;font-size:16px}
+button{width:100%;padding:15px;border:0;border-radius:12px;background:#009646;color:#fff;font-size:17px;font-weight:700;cursor:pointer;margin-top:10px}
+button.blue{background:#00529b}button.ghost{background:#fff;color:#00529b;border:2px solid #00529b}button:disabled{background:#bbb;cursor:not-allowed}
+nav{display:flex;justify-content:space-around;border-top:1px solid #ddd;padding:12px;color:#666}nav b{color:#00529b}
+.queue{font-size:64px;font-weight:800;color:#009646;text-align:center;margin:18px}.note{color:#666;font-size:14px}
+</style></head><body><div class="phone">
+<header><b>Mobile JKN</b><span>Pendaftaran Pelayanan — Faskes Tingkat Pertama</span></header><main>
+<section class="screen active" id="s1"><h2>Beranda Antrian</h2><p><b>Hi, WIJI FIKO TEREN</b><br><span style="color:#009646">Semua Keluarga Anda Terlindungi (Aktif)</span></p>
+<div class="card"><h3>KLINIK PRATAMA UMM</h3><p>Jl. Raya Tlogomas No. 246<br>Telepon 0341-464318</p></div>
+<div class="card"><h3>KUOTA HARI INI</h3><p>Poli Umum tersisa 12 · Poli Gigi tersisa 3 · Poli KIA penuh</p></div>
+<button class="blue" onclick="go(2)">Ambil Antrean</button></section>
+
+<section class="screen" id="s2"><h2>Langkah 1: Peserta dan FKTP</h2><div class="steps"><i class="on">1</i><i>2</i><i>3</i><i>4</i><i>5</i></div>
+<label>Peserta</label><select><option>WIJI FIKO TEREN</option><option>Anggota keluarga</option></select>
+<div class="card"><h3>KLINIK PRATAMA UMM</h3><p>FKTP terdaftar · Jl. Raya Tlogomas No. 246<br>Telepon 0341-464318</p></div>
+<button onclick="go(3)">Lanjut Pilih Poli</button><button class="ghost" onclick="go(1)">Kembali</button></section>
+
+<section class="screen" id="s3"><h2>Langkah 2: Pilih Poli</h2><div class="steps"><i class="on">1</i><i class="on">2</i><i>3</i><i>4</i><i>5</i></div>
+<p class="note">Sisa kuota ditampilkan sebelum formulir keluhan.</p>
+<div class="card"><h3>POLI UMUM <span class="badge">12</span></h3><p>dr. H. Cucu · 08.00–15.00</p></div>
+<div class="card"><h3>POLI GIGI <span class="badge">3</span></h3><p>drg. Sari · 09.00–13.00</p></div>
+<div class="card"><h3>POLI KIA <span class="badge red">PENUH</span></h3><p>Bidan Rina · kuota habis</p></div>
+<button onclick="go(4)">Lanjut Pilih Jadwal</button><button class="ghost" onclick="go(2)">Kembali</button></section>
+
+<section class="screen" id="s4"><h2>Langkah 3: Tanggal dan Jadwal</h2><div class="steps"><i class="on">1</i><i class="on">2</i><i class="on">3</i><i>4</i><i>5</i></div>
+<label>Tanggal Daftar</label><select><option>Hari ini</option><option>Besok</option></select>
+<div class="card"><h3>dr. H. Cucu <span class="badge">BUKA</span></h3><p>Jam praktik 08.00–15.00 · sisa antrean 5</p></div>
+<div class="card"><h3>dr. Adi Irmas <span class="badge">BUKA</span></h3><p>Jam praktik 15.00–21.00 · sisa antrean 8</p></div>
+<div class="card"><h3>dr. Budi <span class="badge red">TUTUP</span></h3><p>Jam praktik 19.00–21.00 · tidak dapat dipilih</p></div>
+<button onclick="go(5)">Lanjut Isi Keluhan</button><button class="ghost" onclick="go(3)">Kembali</button></section>
+
+<section class="screen" id="s5"><h2>Langkah 4: Keluhan dan Konfirmasi</h2><div class="steps"><i class="on">1</i><i class="on">2</i><i class="on">3</i><i class="on">4</i><i>5</i></div>
+<div class="card"><h3>RINGKASAN</h3><p>WIJI FIKO TEREN · Klinik Pratama UMM<br>Poli Umum · dr. H. Cucu · hari ini</p></div>
+<label>Keluhan</label><textarea rows="4" placeholder="Silakan isi keluhan ..."></textarea>
+<button onclick="go(6)">Daftar Pelayanan</button><button class="ghost" onclick="go(4)">Kembali</button></section>
+
+<section class="screen" id="s6"><h2>Langkah 5: Nomor Antrean</h2><div class="steps"><i class="on">1</i><i class="on">2</i><i class="on">3</i><i class="on">4</i><i class="on">5</i></div>
+<p style="text-align:center">Nomor Antrean Kamu</p><div class="queue">A2-1</div>
+<div class="card"><h3>DETAIL ANTREAN</h3><p>Poli Umum · dr. H. Cucu<br>Sisa antrean 0 · sedang dipanggil: —<br>Estimasi dilayani 08.15</p></div>
+<button class="blue" onclick="go(1)">Kembali ke Beranda</button></section>
+</main><nav><b>Home</b><span>Kartu</span><span>FAQ</span><span>Profil</span></nav></div>
+<script>function go(n){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('s'+n).classList.add('active');window.scrollTo(0,0)}</script>
+</body></html>
